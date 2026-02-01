@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Comic Sans MS', cursive;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: pink;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "💖 💕 💘 💝 💗 💞 💓";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      font-size: 3rem;
+      opacity: 0.2;
+      animation: float 20s linear infinite;
+      white-space: nowrap;
+    }
+
+    @keyframes float {
+      from { transform: translate(0, 0); }
+      to { transform: translate(-50%, -50%); }
+    }
+
+    .container {
+      position: relative;
+      background: white;
+      padding: 35px;
+      border-radius: 20px;
+      text-align: center;
+      z-index: 1;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      max-width: 350px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #e60073;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      object-fit: cover;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 15px 25px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    #yes {
+      background-color: #ff4da6;
+      color: white;
+      font-size: 22px;
+      padding: 20px 40px;
+      margin-right: 20px;
+    }
+
+    #no {
+      background-color: #ccc;
+      position: absolute;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti"></canvas>
+
+  <div class="container">
+    <h1>Simran, will you be my Valentine? 💘</h1>
+
+    <!-- CHANGE "us.jpg" TO YOUR PHOTO FILE NAME IF NEEDED -->
+    <img src="us.jpg" alt="Us 💖">
+
+    <button id="yes">YES 💕</button>
+    <button id="no">No 😢</button>
+  </div>
+
+  <script>
+    // Runaway NO button
+    const noBtn = document.getElementById("no");
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    // Confetti
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const confettiPieces = [];
+
+    function createConfetti() {
+      for (let i = 0; i < 200; i++) {
+        confettiPieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          size: Math.random() * 8 + 4,
+          speed: Math.random() * 5 + 2,
+          color: `hsl(${Math.random() * 360}, 100%, 70%)`
+        });
+      }
+    }
+
+    function drawConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiPieces.forEach(p => {
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+        p.y += p.speed;
+      });
+    }
+
+    function animateConfetti() {
+      drawConfetti();
+      requestAnimationFrame(animateConfetti);
+    }
+
+    document.getElementById("yes").addEventListener("click", () => {
+      alert("gooooood girl !!");
+      createConfetti();
+      animateConfetti();
+    });
+  </script>
+
+</body>
+</html>
